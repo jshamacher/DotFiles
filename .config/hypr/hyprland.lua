@@ -32,7 +32,7 @@ hl.monitor({
 
 hl.monitor({
     output   = "desc:LG Electronics LG Ultra HD 0x0005C1FB",
-    mode     = "preferred",
+    mode     = "3840x2160@30",
     position = "auto-right",
     scale    = 1,
 })

@@ -20,6 +20,9 @@
 ---- MONITORS ----
 ------------------
 
+-- Work around Intel/USB-C scanout failures; takes effect on session restart.
+hl.env("AQ_NO_MODIFIERS", "1")
+
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 
 -- For office-nuc: pin the left/right order based on the serial numbers.

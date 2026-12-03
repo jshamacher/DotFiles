@@ -2,6 +2,8 @@ PACKAGES+=(
     blueman
     bluez
     bluez-utils
+    cups
+    cups-filters
     firefox
     foliate
     fuzzel
@@ -27,6 +29,7 @@ PACKAGES+=(
     sane
     sane-airscan
     simple-scan
+    system-config-printer
     thunar
     thunar-volman
     udisks2

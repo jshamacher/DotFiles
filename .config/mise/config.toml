@@ -1,0 +1,23 @@
+[tools]
+herdr = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"], auto_update = true }
+pi = "latest"
+
+[tools."http:herdr-app"]
+version = "latest"
+version_list_url = "https://releases.herdr.dev/app/latest.json"
+version_json_path = ".version"
+url = "https://releases.herdr.dev/app/{{ version }}/herdr-app-linux-x86_64.tar.gz"
+checksum_url = "https://releases.herdr.dev/app/latest.json"
+checksum_expr = '"sha256:" + fromJSON(body).targets["linux-x86_64"].sha256'
+bin_path = "herdr-app"
+auto_update = "1d"
+
+[tools."http:herdr-core"]
+version = "latest"
+version_list_url = "https://releases.herdr.dev/core/latest.json"
+version_json_path = ".version"
+url = "https://releases.herdr.dev/core/{{ version }}/herdr-core-linux-x86_64.tar.gz"
+checksum_url = "https://releases.herdr.dev/core/latest.json"
+checksum_expr = '"sha256:" + fromJSON(body).targets["linux-x86_64"].sha256'
+auto_update = "1d"

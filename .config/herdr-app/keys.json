@@ -58,6 +58,9 @@
     "ctrl-shift-z": "pane.zoom",
     "ctrl-shift-l": "layout.switch"
   },
+  "layout:unified": {
+    "ctrl-tab": "unified-tabs.previous-recent"
+  },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
     "ctrl-left": "send:\u001bb",

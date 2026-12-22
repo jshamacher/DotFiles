@@ -54,7 +54,8 @@ transfer_items() {
     local local_dest="$3"
     local use_remove_source="$4"
     local find_type="${5:-f}"  # Default to files, can be 'l' for symlinks or 'd' for directories
-    local exclude_extensions="$6"  # Optional: space-separated list of extensions to exclude (e.g., "lnk arj zipx")
+    local exclude_extensions="${6:-}"  # Space-separated extensions, or "" for none
+    # Arguments 7 onward are exact basenames, one per argument (e.g., "cover art.jpg" "README").
 
     log "Transferring $source_type"
 
@@ -69,6 +70,19 @@ transfer_items() {
             exclude_opts+=(--exclude="*.$ext")
         done
     fi
+
+    local name
+    for name in "${@:7}"; do
+        [[ -n "$name" ]] || continue
+        # rsync interprets backslash escapes only when a wildcard is present.
+        if [[ $name == *'*'* || $name == *'?'* || $name == *'['* ]]; then
+            name=${name//\\/\\\\}
+            name=${name//\*/\\*}
+            name=${name//\?/\\?}
+            name=${name//\[/\\[}
+        fi
+        exclude_opts+=(--filter="- $name")
+    done
 
     # Use a temporary file to avoid multiple SSH connections
     local temp_file

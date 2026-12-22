@@ -3,6 +3,8 @@ PACKAGES+=(
     docker-compose
     git-delta
     mise
+    # Despite the name this brings in the psql CLI.
+    postgresql-libs
 )
 
 EXTRA_COMMANDS+=(

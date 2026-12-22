@@ -8,6 +8,7 @@ PACKAGES+=(
     iw
     jq
     less
+    libfido2
     msmtp
     msmtp-mta
     neovim
@@ -17,5 +18,7 @@ PACKAGES+=(
     ripgrep
     rsync
     tmux
+    usbutils
+    yubikey-manager
     zsh
 )

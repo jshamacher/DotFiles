@@ -16,4 +16,6 @@ EXTRA_COMMANDS+=(
 
     "sudo usermod -aG docker '$USER'"
     "systemctl enable --now docker.socket"
+
+    "curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash"
 )

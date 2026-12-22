@@ -3,7 +3,7 @@
 set -u
 
 unit="$1"
-recipient="hamacher@brutallogic.net"
+recipient="$(< "$HOME/.local/secrets/failure-mail-recipient")"
 hostname="$(hostname)"
 
 {

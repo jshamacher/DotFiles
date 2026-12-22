@@ -20,6 +20,7 @@
 	rebase = true
 [push]
 	default = current
+[include]
+	path = ~/.gitconfig.local
 [user]
-	email = hamacher@brutallogic.net
 	name = Josh Hamacher

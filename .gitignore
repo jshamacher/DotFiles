@@ -1,1 +1,4 @@
 *
+
+# Herdr regenerates these declarations on launch
+/.config/herdr-app/mods/*/gpui-kit.d.ts

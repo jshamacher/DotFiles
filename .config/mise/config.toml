@@ -2,6 +2,7 @@
 herdr = "latest"
 opencode = { version = "latest", allow_builds = ["@opencode/cli"], auto_update = true }
 pi = "latest"
+gh = "latest"
 
 [tools."http:herdr-app"]
 version = "latest"

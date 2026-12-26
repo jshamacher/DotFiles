@@ -9,6 +9,7 @@ PACKAGES+=(
 
 EXTRA_COMMANDS+=(
     # development
+    "mise use -g gh@latest"
     "mise use -g opencode"
     "mise use -g pi"
     "sh -c 'curl -fsSL https://releases.herdr.dev/app/install.sh | sh'"

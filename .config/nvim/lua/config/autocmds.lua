@@ -12,6 +12,30 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   command = "checktime",
 })
 
+local function format_go(buf)
+  local client = vim.lsp.get_clients({ bufnr = buf, name = "gopls" })[1]
+  if not client or not client.initialized then
+    return
+  end
+
+  -- Both requests must finish before :write takes the buffer contents.
+  local timeout = 3000
+  local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+  params.context = { only = { "source.organizeImports" }, diagnostics = {} }
+  local response, err = client:request_sync("textDocument/codeAction", params, timeout, buf)
+  if not response or response.err then
+    vim.notify("gopls import cleanup failed: " .. (response and response.err.message or err or "no response"), vim.log.levels.WARN)
+    return
+  end
+
+  for _, action in ipairs(response.result or {}) do
+    if action.edit then
+      vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+    end
+  end
+  vim.lsp.buf.format({ bufnr = buf, id = client.id, async = false, timeout_ms = timeout })
+end
+
 -- Preserve the old save-time cleanup without disturbing the cursor or search history.
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = group,
@@ -23,6 +47,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     local view = vim.fn.winsaveview()
     vim.cmd([[keeppatterns silent! %s/ \+$//e]])
     vim.fn.winrestview(view)
+    if vim.bo[args.buf].filetype == "go" then
+      format_go(args.buf)
+    end
   end,
 })
 

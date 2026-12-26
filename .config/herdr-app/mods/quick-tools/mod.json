@@ -1,0 +1,9 @@
+{
+  "title": "Quick Tools",
+  "place": "bottom",
+  "size": 28,
+  "palette": [
+    {"title":"Toggle drop-down terminal","command":"quick-tools.toggle","words":"quake shell"},
+    {"title":"Start or cancel Pomodoro","command":"quick-tools.focus","words":"timer countdown"}
+  ]
+}

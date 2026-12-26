@@ -28,7 +28,6 @@
     "alt-ctrl-r": "space.rename",
     "alt-shift-]": "agent.next",
     "alt-shift-[": "agent.prev",
-
     "alt-h": "pane.go:left",
     "alt-j": "pane.go:down",
     "alt-k": "pane.go:up",
@@ -59,7 +58,9 @@
     "ctrl-shift-l": "layout.switch"
   },
   "layout:unified": {
-    "ctrl-tab": "unified-tabs.previous-recent"
+    "ctrl-tab": "unified-tabs.previous-recent",
+    "ctrl-shift-d": "quick-tools.toggle",
+    "ctrl-shift-m": "quick-tools.focus"
   },
   "terminal": {
     "ctrl-backspace": "send:\u0017",

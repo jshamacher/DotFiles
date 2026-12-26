@@ -5,6 +5,7 @@ PACKAGES+=(
     mise
     # Despite the name this brings in the psql CLI.
     postgresql-libs
+    tree-sitter-cli
 )
 
 EXTRA_COMMANDS+=(

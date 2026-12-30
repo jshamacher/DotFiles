@@ -191,3 +191,7 @@ add-zsh-hook precmd _prompt_update
 
 PROMPT='${prompt_result} %F{yellow}[%n@%M] (%D %*) [${prompt_path}%F{yellow}]${prompt_git}%f
 %(!.%F{red}.%F{cyan})%#%f '
+
+if [[ -n ${HC_TERMINAL_ID:-} && -L /run/user/$UID/herdr-postgres-19.agent ]]; then
+  export SSH_AUTH_SOCK=/run/user/$UID/herdr-postgres-19.agent
+fi

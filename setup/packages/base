@@ -22,3 +22,7 @@ PACKAGES+=(
     yubikey-manager
     zsh
 )
+
+EXTRA_COMMANDS+=(
+    sudo timedatectl set-ntp true
+)
